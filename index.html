@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zacharia Oduor Ochieng | CS & Quantitative Tech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            butter: '#FCF7F0',     // Creamy Vaseline ivory
+            latte: '#F3E8D8',      // Soft cocoa butter tint
+            sand: '#E4D1B9',       // Border & subtle divider
+            caramel: '#C68B59',    // Warm amber accent
+            cocoa: '#6B4423',      // Rich cocoa brown
+            espresso: '#2B1B12',   // Deep cocoa ink
+            mocha: '#6E5544'       // Muted body text
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Figma Smart Animate / Spring-like easing */
+    :root {
+      --figma-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --figma-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body {
+      background-color: #FCF7F0;
+      background-image:
+        radial-gradient(at 15% 10%, rgba(198, 139, 89, 0.14) 0px, transparent 50%),
+        radial-gradient(at 85% 90%, rgba(107, 68, 35, 0.10) 0px, transparent 50%);
+    }
+
+    /* Smooth Morphing Card */
+    .morph-card {
+      transition:
+        transform 0.45s var(--figma-ease),
+        border-radius 0.45s var(--figma-ease),
+        box-shadow 0.45s var(--figma-ease),
+        background-color 0.35s var(--figma-ease),
+        border-color 0.35s var(--figma-ease),
+        opacity 0.35s var(--figma-ease);
+    }
+
+    .morph-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-radius: 28px;
+      box-shadow: 0 22px 44px -18px rgba(43, 27, 18, 0.18);
+      border-color: #C68B59;
+      background-color: #FFFFFF;
+    }
+
+    /* Figma-style Morphing Ambient Blob */
+    .cocoa-blob {
+      position: fixed;
+      top: -120px;
+      right: -120px;
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(198, 139, 89, 0.22), rgba(243, 232, 216, 0));
+      border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%;
+      filter: blur(40px);
+      z-index: -1;
+      animation: morphBlob 14s var(--figma-ease) infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes morphBlob {
+      0% {
+        border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%;
+        transform: translate(0, 0) rotate(0deg);
+      }
+      50% {
+        border-radius: 62% 38% 46% 54% / 58% 42% 58% 42%;
+        transform: translate(-30px, 40px) rotate(15deg);
+      }
+      100% {
+        border-radius: 36% 64% 58% 42% / 52% 60% 40% 48%;
+        transform: translate(20px, -20px) rotate(-10deg);
+      }
+    }
+
+    /* Filter Pill Glide */
+    #filter-pill {
+      transition: transform 0.4s var(--figma-spring), width 0.4s var(--figma-ease);
+    }
+
+    .project-hidden {
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+      display: none;
+    }
+  </style>
+</head>
+<body class="text-espresso font-sans antialiased selection:bg-cocoa selection:text-butter">
+
+  <!-- Ambient Morphing Background Shape -->
+  <div class="cocoa-blob"></div>
+
+  <!-- Floating Glass Header -->
+  <header class="sticky top-4 z-50 px-4">
+    <div class="max-w-4xl mx-auto px-5 h-14 flex items-center justify-between rounded-full bg-butter/80 backdrop-blur-xl border border-sand/80 shadow-sm">
+      <a href="#top" class="font-bold tracking-tight text-espresso text-base flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-caramel inline-block"></span>
+        ZOO
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-mocha">
+        <a href="#story" class="hover:text-cocoa transition">Story</a>
+        <a href="#projects" class="hover:text-cocoa transition">Projects</a>
+        <a href="#experience" class="hover:text-cocoa transition">Experience</a>
+        <a href="#coursework" class="hover:text-cocoa transition">Coursework</a>
+      </nav>
+      <a href="https://github.com/oduorzacharia-art" target="_blank"
+         class="text-xs font-semibold uppercase tracking-wider px-4 py-1.5 rounded-full bg-espresso text-butter hover:bg-cocoa hover:scale-105 transition duration-300">
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-6">
+
+    <!-- Hero Section -->
+    <section class="py-24 md:py-32 border-b border-sand/70">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-latte border border-sand text-xs font-mono text-cocoa mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-caramel animate-pulse"></span>
+        CS • Quantitative Tech • Robotics
+      </div>
+      <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-espresso leading-[1.06] mb-6">
+        Zacharia Oduor<br/>Ochieng
+      </h1>
+      <p class="text-lg md:text-xl text-mocha max-w-2xl leading-relaxed mb-10">
+        Radiographer and sonographer transitioning into <span class="text-espresso font-semibold">quantitative finance technology analysis</span> and <span class="text-espresso font-semibold">autonomous systems engineering</span>. Building data-driven software and pursuing a BSc in Computer Science at University of the People.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#projects"
+           class="px-7 py-3.5 rounded-2xl bg-cocoa text-butter font-medium shadow-md shadow-cocoa/15 hover:bg-espresso hover:rounded-full hover:-translate-y-0.5 transition-all duration-300">
+          Explore Projects
+        </a>
+        <a href="#story"
+           class="px-7 py-3.5 rounded-2xl bg-latte text-espresso font-medium border border-sand hover:bg-sand/60 hover:rounded-full hover:-translate-y-0.5 transition-all duration-300">
+          Read My Story
+        </a>
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="py-20 border-b border-sand/70 grid md:grid-cols-3 gap-10">
+      <div>
+        <h2 class="text-2xl font-bold text-espresso">About & Story</h2>
+        <p class="text-sm text-mocha mt-2">From clinical imaging to computational systems.</p>
+      </div>
+      <div class="md:col-span-2 space-y-5 text-mocha leading-relaxed text-[16px]">
+        <p>
+          My technical foundation started in clinical diagnostics—operating ultrasound and radiography equipment where precision, pattern recognition, and real-time judgment directly shape outcomes.
+        </p>
+        <p>
+          Driven by mathematics and scalable leverage, I completed Harvard's CS50 track in Python and Cybersecurity before enrolling in the BSc in Computer Science program at the University of the People. My work now focuses on <strong class="text-espresso">quantitative analysis</strong>, <strong class="text-espresso">applied machine learning</strong>, and <strong class="text-espresso">robotics / autonomous systems</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects with Morphing Filter Bar -->
+    <section id="projects" class="py-20 border-b border-sand/70">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <h2 class="text-2xl font-bold text-espresso">Selected Projects</h2>
+          <p class="text-sm text-mocha mt-1">Click a category to morph the view.</p>
+        </div>
+
+        <!-- Figma-Style Sliding Pill Filter -->
+        <div id="filter-bar" class="relative inline-flex items-center p-1 rounded-full bg-latte border border-sand w-fit">
+          <div id="filter-pill" class="absolute top-1 bottom-1 left-1 rounded-full bg-espresso shadow-sm"></div>
+          <button data-filter="all" class="filter-btn relative z-10 px-4 py-1.5 text-xs font-semibold rounded-full text-butter transition-colors">
+            All
+          </button>
+          <button data-filter="quant" class="filter-btn relative z-10 px-4 py-1.5 text-xs font-semibold rounded-full text-mocha hover:text-espresso transition-colors">
+            Quant & ML
+          </button>
+          <button data-filter="robotics" class="filter-btn relative z-10 px-4 py-1.5 text-xs font-semibold rounded-full text-mocha hover:text-espresso transition-colors">
+            Robotics
+          </button>
+          <button data-filter="cyber" class="filter-btn relative z-10 px-4 py-1.5 text-xs font-semibold rounded-full text-mocha hover:text-espresso transition-colors">
+            Security
+          </button>
+        </div>
+      </div>
+
+      <div id="project-grid" class="grid md:grid-cols-2 gap-6">
+        <!-- Quant -->
+        <div data-category="quant" class="project-card morph-card bg-latte/50 border border-sand rounded-2xl p-7">
+          <span class="text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-sand/70 text-cocoa">
+            Quantitative & ML
+          </span>
+          <h3 class="text-lg font-bold text-espresso mt-4 mb-2">Cardiovascular Risk Prediction Models</h3>
+          <p class="text-sm text-mocha leading-relaxed mb-5">
+            Comparative academic research design evaluating Random Forest vs. Logistic Regression classifiers for predictive risk modeling on clinical datasets.
+          </p>
+          <p class="text-xs font-mono text-cocoa">Python • Scikit-Learn • Statistical Modeling</p>
+        </div>
+
+        <!-- Robotics -->
+        <div data-category="robotics" class="project-card morph-card bg-latte/50 border border-sand rounded-2xl p-7">
+          <span class="text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-sand/70 text-cocoa">
+            Systems & Robotics
+          </span>
+          <h3 class="text-lg font-bold text-espresso mt-4 mb-2">Autonomous Systems & Simulation Notes</h3>
+          <p class="text-sm text-mocha leading-relaxed mb-5">
+            Explorations in C++ systems programming, algorithmic decision logic, and control-flow modeling tailored toward autonomous systems architecture.
+          </p>
+          <p class="text-xs font-mono text-cocoa">C++ • Algorithms • Control Logic</p>
+        </div>
+
+        <!-- Cyber -->
+        <div data-category="cyber" class="project-card morph-card bg-latte/50 border border-sand rounded-2xl p-7">
+          <span class="text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-sand/70 text-cocoa">
+            Cybersecurity
+          </span>
+          <h3 class="text-lg font-bold text-espresso mt-4 mb-2">Linux & Security Lab Write-ups</h3>
+          <p class="text-sm text-mocha leading-relaxed mb-5">
+            Hands-on command-line security challenges, network fundamentals, and vulnerability analysis completed via CS50 Cybersecurity, TryHackMe, and pwn.college.
+          </p>
+          <p class="text-xs font-mono text-cocoa">Linux CLI • Networking • Security</p>
+        </div>
+
+        <!-- Quant / Python -->
+        <div data-category="quant" class="project-card morph-card bg-latte/50 border border-sand rounded-2xl p-7">
+          <span class="text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-sand/70 text-cocoa">
+            Python & CS50
+          </span>
+          <h3 class="text-lg font-bold text-espresso mt-4 mb-2">CS50P Programming Portfolio</h3>
+          <p class="text-sm text-mocha leading-relaxed mb-5">
+            A collection of Python utilities, automated scripts, unit-tested modules, and problem-set solutions demonstrating clean modular architecture.
+          </p>
+          <p class="text-xs font-mono text-cocoa">Python • Pytest • Git</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience" class="py-20 border-b border-sand/70 grid md:grid-cols-2 gap-12">
+      <div>
+        <h2 class="text-2xl font-bold text-espresso mb-6">Experience</h2>
+        <div class="space-y-6 border-l-2 border-caramel/40 pl-6">
+          <div class="morph-card p-5 rounded-2xl bg-latte/30 border border-sand/60">
+            <p class="text-xs font-mono text-caramel">Clinical Practice</p>
+            <h3 class="font-bold text-espresso mt-1">Radiographer & Sonographer</h3>
+            <p class="text-sm text-mocha">Olympus Medical Centre & Clinical Rotations, Kenya</p>
+            <p class="text-sm text-mocha mt-2 leading-relaxed">
+              Performed diagnostic obstetric, abdominal, and pelvic ultrasound imaging alongside radiography and ECG diagnostics.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="coursework">
+        <h2 class="text-2xl font-bold text-espresso mb-6">Education & Coursework</h2>
+        <div class="space-y-4 border-l-2 border-caramel/40 pl-6">
+          <div class="morph-card p-5 rounded-2xl bg-latte/30 border border-sand/60">
+            <p class="text-xs font-mono text-caramel">2026 – Present</p>
+            <h3 class="font-bold text-espresso mt-1">BSc in Computer Science</h3>
+            <p class="text-sm text-mocha">University of the People</p>
+          </div>
+          <div class="morph-card p-5 rounded-2xl bg-latte/30 border border-sand/60">
+            <p class="text-xs font-mono text-caramel">2026</p>
+            <h3 class="font-bold text-espresso mt-1">CS50P & CS50 Cybersecurity</h3>
+            <p class="text-sm text-mocha">Harvard Online</p>
+          </div>
+          <div class="morph-card p-5 rounded-2xl bg-latte/30 border border-sand/60">
+            <p class="text-xs font-mono text-caramel">Graduated 2024</p>
+            <h3 class="font-bold text-espresso mt-1">Diploma in Radiography & Medical Imaging</h3>
+            <p class="text-sm text-mocha">Kenya Medical Training College (KMTC), Kisumu</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-mocha">
+      <p>© 2026 Zacharia Oduor Ochieng</p>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/oduorzacharia-art" target="_blank" class="hover:text-cocoa transition">GitHub</a>
+        <a href="#top" class="hover:text-cocoa transition">Back to top ↑</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Figma-style gliding pill & smooth card filter
+    const buttons = document.querySelectorAll('.filter-btn');
+    const pill = document.getElementById('filter-pill');
+    const cards = document.querySelectorAll('.project-card');
+
+    function movePill(btn) {
+      pill.style.width = btn.offsetWidth + 'px';
+      pill.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+    }
+
+    // Initialize pill position on load
+    window.addEventListener('load', () => {
+      const active = document.querySelector('.filter-btn[data-filter="all"]');
+      if (active) movePill(active);
+    });
+
+    window.addEventListener('resize', () => {
+      const active = document.querySelector('.filter-btn.text-butter');
+      if (active) movePill(active);
+    });
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => {
+          b.classList.remove('text-butter');
+          b.classList.add('text-mocha');
+        });
+        btn.classList.remove('text-mocha');
+        btn.classList.add('text-butter');
+        movePill(btn);
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('project-hidden');
+          } else {
+            card.classList.add('project-hidden');
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
